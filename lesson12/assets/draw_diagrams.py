@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Пересоздать пять SVG-схем лекции12, без сторонних библиотек."""
+"""Пересоздать SVG-схемы лекции 12 без сторонних библиотек."""
 from html import escape
 from math import hypot
 from pathlib import Path
@@ -31,9 +31,204 @@ def save(name,title,desc,body,height):
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc"><title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs><rect width="1120" height="{height}" rx="18" fill="#fcfbf7"/><g font-family="Arial, Helvetica, sans-serif">{body}</g></svg>\n'''
     (ROOT/name).write_text(svg,encoding='utf-8')
 
+
+MINI_ROWS = [(10, 'кабель', 2), (20, 'чайник', 1), (30, 'кабель', 3)]
+MINI_HEADER = ('', 'product_name', 'units')
+
+
+def code_text(x, y, value, size=24, color=INK, anchor='start'):
+    return '<g font-family="Menlo, Consolas, monospace">' + text(x, y, value, size, color, anchor=anchor) + '</g>'
+
+
+def grid(x, y, widths, rows, *, header=True, index=False, marked=(), row_height=50):
+    """Нарисовать ячейки. Метки индекса и заголовки отделены от данных."""
+    parts = []
+    for i, row in enumerate(rows):
+        left = x
+        for j, (value, width) in enumerate(zip(row, widths)):
+            top = y + i * row_height
+            fill, ink, stroke, weight = '#ffffff', INK, '#9aabb0', '400'
+            if header and i == 0:
+                fill, ink, weight = '#e3edf2', BLUE, '600'
+            if index and j == 0:
+                fill, ink, weight = '#f5ebd8', GOLD, '600'
+            if (i, j) in marked:
+                fill, ink, stroke, weight = '#d5ebdc', GREEN, GREEN, '700'
+            parts.append(f'<rect x="{left}" y="{top}" width="{width}" height="{row_height}" fill="{fill}" stroke="{stroke}"/>')
+            parts.append(text(left + width / 2, top + row_height / 2 + 8, value, 23, ink, weight, 'middle'))
+            left += width
+    return ''.join(parts)
+
+
+def dataframe_anatomy():
+    body = text(40, 52, 'Из двух списков получается таблица', 32, weight='600')
+    body += text(40, 113, 'Словарь Python', 24, BLUE, '600')
+    body += code_text(40, 165, 'product_name')
+    body += code_text(40, 205, '["кабель", "чайник", "кабель"]', 21)
+    body += code_text(40, 270, 'units')
+    body += code_text(40, 310, '[2, 1, 3]', 21)
+    body += arrow(439, 225, 513, 225)
+    body += text(585, 113, 'Индекс', 23, GOLD, '600', 'middle')
+    body += text(855, 113, 'Столбцы данных', 24, BLUE, '600', 'middle')
+    body += grid(535, 137, (100, 255, 175), [MINI_HEADER, *MINI_ROWS], index=True)
+    body += code_text(40, 396, 'mini.shape → (3, 2)', 26, GREEN)
+    body += text(535, 396, 'Три продажи, два признака у каждой.', 24)
+    save('dataframe-anatomy.svg', 'Словарь списков и таблица DataFrame',
+         'Названия product_name и units становятся столбцами. Строки с метками 10, 20 и 30 содержат кабель и 2 штуки, чайник и 1 штуку, кабель и 3 штуки. Форма таблицы (3, 2).', body, 430)
+
+
+def series_or_frame():
+    body = text(40, 52, 'Что вернёт выбор одного столбца?', 32, weight='600')
+    body += '<path d="M560 84 V390" stroke="#c7d0d0" stroke-width="2"/>'
+    body += code_text(65, 110, 'mini["units"]', 28, BLUE)
+    body += code_text(615, 110, 'mini[["units"]]', 28, BLUE)
+    body += text(65, 152, 'Передали имя столбца', 22)
+    body += text(615, 152, 'Передали список из одного имени', 22)
+    body += text(172, 208, 'метка', 21, GOLD, '600', 'middle')
+    body += text(357, 208, 'значение', 21, BLUE, '600', 'middle')
+    for i, (label, _, quantity) in enumerate(MINI_ROWS):
+        baseline = 247 + i * 49
+        body += text(172, baseline, label, 24, GOLD, '600', 'middle')
+        body += arrow(217, baseline - 8, 310, baseline - 8)
+        body += text(357, baseline, quantity, 26, GREEN, '600', 'middle')
+    quantities = [(label, quantity) for label, _, quantity in MINI_ROWS]
+    body += grid(660, 178, (132, 270), [('', 'units'), *quantities],
+                 index=True, row_height=46)
+    body += text(65, 409, 'Series', 28, GREEN, '600')
+    body += code_text(220, 409, 'shape (3,)', 24)
+    body += text(615, 409, 'DataFrame', 28, GREEN, '600')
+    body += code_text(820, 409, 'shape (3, 1)', 24)
+    save('series-or-frame.svg', 'Series и DataFrame с одним столбцом',
+         'При выборе по имени получаем одномерный Series из трёх значений. При выборе по списку имён получаем DataFrame из трёх строк и одного столбца. Метки 10, 20 и 30 те же в обоих результатах.', body, 450)
+
+
+def label_and_position():
+    body = text(40, 52, 'Как найти одну ячейку двумя способами', 32, weight='600')
+    body += text(438, 108, 'Позиции столбцов', 22, BLUE, '600', 'middle')
+    body += text(365, 145, 0, 22, BLUE, '600', 'middle')
+    body += text(526, 145, 1, 22, BLUE, '600', 'middle')
+    body += text(82, 193, 'Позиция', 21, BLUE, '600', 'middle')
+    body += grid(153, 161, (106, 212, 110), [('метка', 'product_name', 'units'), *MINI_ROWS],
+                 index=True, marked={(3, 2)})
+    for i in range(3):
+        body += text(82, 244 + 50 * i, i, 23, BLUE, '600', 'middle')
+    body += text(652, 152, 'Метка строки и имя столбца', 23, GOLD, '600')
+    body += code_text(652, 198, 'mini.loc[30, "units"]', 25)
+    body += text(652, 272, 'Позиции строки и столбца', 23, BLUE, '600')
+    body += code_text(652, 318, 'mini.iloc[2, 1]', 25)
+    body += text(153, 417, 'Оба выражения возвращают количество в третьей строке — 3.', 25, GREEN, '600')
+    save('loc-iloc.svg', 'Доступ по меткам и по позициям',
+         'У третьей строки метка 30 и позиция 2. У столбца units позиция 1. По обоим адресам получаем число 3.', body, 454)
+
+
+def boolean_mask():
+    body = text(40, 52, 'В каких продажах взяли хотя бы две штуки?', 32, weight='600')
+    body += code_text(40, 116, 'mini["units"]', 24)
+    body += code_text(365, 116, 'mini["units"] >= 2', 24)
+    body += code_text(754, 116, 'mini.loc[mask]', 24)
+    quantities = [(label, quantity) for label, _, quantity in MINI_ROWS]
+    answers = [(label, quantity >= 2) for label, quantity in quantities]
+    selected = [row for row in MINI_ROWS if row[2] >= 2]
+    body += grid(40, 144, (92, 104), [('метка', 'units'), *quantities], index=True)
+    body += arrow(249, 246, 340, 246)
+    body += grid(365, 144, (92, 133), [('метка', 'mask'), *answers], index=True, marked={(1, 1), (3, 1)})
+    body += arrow(606, 246, 705, 246)
+    body += grid(721, 144, (87, 176, 95), [MINI_HEADER, *selected], index=True)
+    body += text(40, 405, 'Строка 20 получила False. У выбранных продаж сохранились метки 10 и 30.', 24)
+    save('boolean-mask.svg', 'Булева маска и выбранные строки',
+         'Количествам 2, 1 и 3 соответствуют ответы True, False и True. В таблице остаются обе продажи кабеля с метками 10 и 30.', body, 442)
+
+
+def grouped_units():
+    body = text(40, 52, 'Сколько штук каждого товара продано?', 32, weight='600')
+    body += text(40, 116, 'Отдельные продажи', 24, BLUE, '600')
+    body += text(470, 116, 'Складываем внутри группы', 22, BLUE, '600')
+    body += text(843, 116, 'Свод по товарам', 23, GREEN, '600')
+    sales = [(product, quantity) for _, product, quantity in MINI_ROWS]
+    body += grid(40, 143, (188, 101), [('product_name', 'units'), *sales])
+    body += arrow(338, 218, 454, 207)
+    body += arrow(338, 268, 454, 303, GOLD)
+    body += arrow(338, 318, 454, 224)
+    body += box(470, 163, 259, 80, ['кабель', '2 + 3 = 5 шт.'])
+    body += box(470, 263, 259, 80, ['чайник', '1 шт.'], GOLD, '#f8f2e3')
+    body += arrow(741, 212, 796, 212)
+    body += arrow(741, 303, 796, 269, GOLD)
+    body += grid(812, 143, (180, 88), [('product_name', 'units'), ('кабель', 5), ('чайник', 1)])
+    body += text(40, 411, 'Две продажи кабеля дали одну строку в своде. Всего продано по-прежнему 6 штук.', 23)
+    save('groupby-sum.svg', 'Группировка продаж по названию товара',
+         'Первая и третья строки с кабелем попадают в одну группу и дают 2 плюс 3, всего 5 штук. Группа чайника даёт 1. После суммирования в таблице две строки.', body, 450)
+
+
+def numpy_axes():
+    body = text(40, 52, 'Какие числа складывает sum?', 32, weight='600')
+    body += code_text(40, 109, 'matrix.shape → (2, 3)', 25)
+    body += code_text(658, 158, 'matrix.sum(axis=1)', 25, GREEN)
+    body += text(658, 197, 'По одному итогу на строку', 23)
+    body += grid(95, 160, (110, 110, 110), [(1, 2, 3), (4, 5, 6)], header=False, row_height=68)
+    for i, value in enumerate((6, 15)):
+        center = 194 + 68 * i
+        body += arrow(438, center, 515, center, GREEN)
+        body += text(554, center + 8, value, 28, GREEN, '600', 'middle')
+    for i, value in enumerate((5, 7, 9)):
+        center = 150 + 110 * i
+        body += arrow(center, 308, center, 349)
+        body += text(center, 391, value, 28, BLUE, '600', 'middle')
+    body += code_text(658, 335, 'matrix.sum(axis=0)', 25, BLUE)
+    body += text(658, 374, 'По одному итогу на столбец', 23)
+    body += text(40, 458, 'Первая строка даёт 1 + 2 + 3 = 6. Первый столбец даёт 1 + 4 = 5.', 24)
+    save('numpy-axes.svg', 'Суммы по двум осям массива',
+         'Верхний ряд состоит из 1, 2, 3, нижний из 4, 5, 6. Суммирование вдоль оси 1 даёт 6 и 15, вдоль оси 0 даёт 5, 7 и 9.', body, 494)
+
+
+def one_to_one_merge():
+    body = text(40, 50, 'one_to_one — ключ уникален в каждой таблице', 32, weight='600')
+    body += text(40, 92, 'Ключ — пара «месяц, канал». Возьмём данные за февраль.', 24)
+
+    body += text(40, 151, 'Свод продаж', 25, BLUE, '600')
+    sales = [
+        ('Месяц', 'Канал', 'Выручка, ₽'),
+        ('2026-02', 'поиск', '76 800'),
+        ('2026-02', 'прямой', '8 100'),
+    ]
+    body += grid(40, 171, (145, 177, 158), sales, row_height=48)
+
+    body += text(600, 151, 'Расходы на рекламу', 25, BLUE, '600')
+    ads = [
+        ('Месяц', 'Канал', 'Расход, ₽'),
+        ('2026-02', 'поиск', '18 000'),
+        ('2026-02', 'соцсети', '4 000'),
+        ('2026-02', 'прямой', '0'),
+    ]
+    body += grid(600, 171, (145, 177, 158), ads, marked={(2, 1), (2, 2)}, row_height=48)
+    body += arrow(280, 323, 280, 399) + arrow(840, 371, 840, 399)
+    body += code_text(560, 394, 'how="outer"', 24, BLUE, 'middle')
+
+    joined = [
+        ('Месяц', 'Канал', 'Выручка, ₽', 'Расход, ₽', '_merge'),
+        ('2026-02', 'поиск', '76 800', '18 000', 'both'),
+        ('2026-02', 'прямой', '8 100', '0', 'both'),
+        ('2026-02', 'соцсети', 'пропуск', '4 000', 'right_only'),
+    ]
+    body += grid(120, 410, (156, 180, 184, 174, 186), joined, marked={(3, 1), (3, 3), (3, 4)}, row_height=48)
+    body += text(40, 657, 'У соцсетей есть только расход. outer сохраняет эту строку и её 4 000 ₽.', 24)
+    body += text(40, 702, 'Повтор пары в любой таблице вызовет MergeError при validate="one_to_one".', 23, RED)
+    save('merge-one-to-one.svg', 'Соединение один к одному по месяцу и каналу',
+         'В каждом февральском своде канал встречается не более раза. Поиск и прямой канал есть с обеих сторон. '
+         'Соцсети есть только в рекламе. После внешнего соединения у них пропуск в выручке, расход 4 000 рублей и метка right_only.',
+         body, 740)
+
+
 def main():
+    dataframe_anatomy()
+    series_or_frame()
+    label_and_position()
+    boolean_mask()
+    grouped_units()
+    numpy_axes()
+    one_to_one_merge()
+
     b=text(35,47,'Сначала строки событий, затем месячные расходы',29,weight='600')
-    b+=box(35,85,310,100,['transactions.csv','117 исходных событий'])
+    b+=box(35,85,310,100,['transactions.csv','117 строк выгрузки'])
     b+=box(405,85,310,100,['products.csv','4 уникальных товара'])
     b+=box(775,85,310,100,['advertising.csv','6 пар «месяц + канал»'])
     b+=arrow(190,185,220,290)+arrow(560,185,530,290)
@@ -43,16 +238,16 @@ def main():
     b+=arrow(435,550,495,550)
     b+=box(505,500,580,100,['Свод + реклама → 6 групп','Расход без продаж тоже остаётся','По нему и собираем два месячных итога'],GREEN,'#edf5ed')
     b+=arrow(930,185,930,490)
-    b+=text(35,657,'Сумму месячного бюджета нельзя повторять у каждой проданной вещи.',22,RED)
+    b+=text(35,657,'В своде каждый месячный расход канала учтён ровно один раз.',22,GREEN)
     save('data-to-report.svg','Уровни данных и порядок расчёта','События соединяются с товарами после проверок. Реклама присоединяется только к своду по месяцу и каналу; группа без продаж сохраняется.',b,695)
 
-    b=text(35,47,'Соединение может размножить строки — и деньги',29,weight='600')
+    b=text(35,47,'many_to_one — несколько продаж находят один товар',29,weight='600')
     b+=text(35,97,'Справа ключ уникален',23,GREEN,weight='600')
     b+=box(35,120,265,110,['Две продажи','A → товар 001','B → товар 001'])
     b+=arrow(305,175,355,175)
     b+=box(365,120,305,110,['Одна строка товара','001 → стоимость 1500'])
     b+=arrow(675,175,725,175)
-    b+=box(735,120,350,110,['Две строки результата','Каждая нашла одну цену'],GREEN,'#edf5ed')
+    b+=box(735,120,350,110,['Две строки результата','На один чайник — 1 500 ₽'],GREEN,'#edf5ed')
     b+=text(35,301,'Справа один ключ встречается дважды',23,RED,weight='600')
     b+=box(35,325,265,110,['Две продажи','A → товар 001','B → товар 001'])
     b+=arrow(305,380,355,380)
@@ -89,22 +284,24 @@ def main():
     b+=text(35,502,'Одинаковая длина не доказывает соответствие клиентов, товаров или дат.',22)
     save('index-alignment.svg','Выравнивание Series и позиционные массивы','Series сопоставляет метки А и Б. После удаления индексов NumPy складывает числа на одинаковых позициях, что даёт другой результат.',b,545)
 
-    b=text(35,47,'Broadcasting: скидки по строкам, объёмы по столбцам',28,weight='600')
-    b+=box(35,95,285,155,['Скидки (3, 1)','0%','5%','10%'])
-    b+=box(370,95,715,100,['Объёмы (1, 3)','100, 110, 130 штук'])
-    b+=text(35,282,'Результат (3, 3)',24,GREEN,weight='600')
-    for i, quantity in enumerate([100,110,130]):
-        b+=text(375+i*280,282,f'{quantity} шт.',22,anchor='middle')
-    values=[[8000,8800,10400],[6000,6600,7800],[4000,4400,5200]]
-    for row in range(3):
-        b+=text(75,341+row*85,f'{[0,5,10][row]}%',24,weight='600')
-        for col in range(3):
-            x=250+col*280;y=300+row*85
-            fill='#edf5ed' if values[row][col]>=8000 else '#f8eee8'
-            b+=box(x,y,250,65,[f'{values[row][col]:,} руб.'.replace(',',' ')],GREEN if values[row][col]>=8000 else RED,fill)
-    b+=text(35,604,'В каждой клетке: количество × (цена после скидки − стоимость товара).',22)
-    b+=text(35,647,'Это заданные сценарии, а не прогноз спроса. Другие расходы здесь не вычтены.',21,RED)
-    save('broadcast-scenarios.svg','Сетка скидок и объёмов','Столбец трёх скидок и строка трёх объёмов дают девять сочетаний. Цвет показывает, сохраняется ли исходная маржа 8000рублей до рекламы и прочих расходов.',b,690)
-    print('Созданы5SVG-схем')
+    b = text(40, 52, 'Сколько останется на кабелях при каждой цене и объёме?', 31, weight='600')
+    b += text(40, 104, 'Магазин закупает кабель за 320 ₽. Из выручки вычитаем стоимость проданных кабелей.', 23)
+    b += text(40, 173, 'Две заданные пары', 25, BLUE, '600')
+    b += box(40, 200, 375, 85, ['400 ₽ и 100 штук', '(400 − 320) × 100 = 8 000 ₽'])
+    b += box(40, 306, 375, 85, ['360 ₽ и 130 штук', '(360 − 320) × 130 = 5 200 ₽'])
+    b += text(465, 173, 'Все четыре сочетания', 25, GREEN, '600')
+    prices, volumes = (400, 360), (100, 130)
+    grid_rows = [('Цена', *(f'{volume} штук' for volume in volumes))]
+    for price in prices:
+        margins = [f'{(price - 320) * volume:,} ₽'.replace(',', ' ') for volume in volumes]
+        grid_rows.append((f'{price} ₽', *margins))
+    b += grid(465, 200, (135, 225, 225), grid_rows, index=True, marked={(1, 1), (2, 2)}, row_height=63)
+    b += text(465, 427, 'Две пары слева занимают диагональ таблицы.', 22)
+    b += text(40, 491, 'При цене 360 ₽ с кабеля остаётся 40 ₽. Для прежних 8 000 ₽ нужно продать 200 штук.', 23)
+    save('broadcast-scenarios.svg', 'Две заданные пары и четыре сценария продажи кабелей',
+         'При цене 400 рублей продажа 100 или 130 кабелей даёт 8000 или 10400 рублей после стоимости товара. '
+         'При цене 360 рублей те же объёмы дают 4000 или 5200 рублей. Попарное умножение даёт только 8000 и 5200.',
+         b, 530)
+    print('Схемы лекции 12 сохранены.')
 
 if __name__=='__main__':main()
