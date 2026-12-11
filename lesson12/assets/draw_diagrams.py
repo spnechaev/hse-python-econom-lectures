@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Пересоздать SVG-схемы лекции 12 без сторонних библиотек."""
+import json
 from html import escape
 from math import hypot
 from pathlib import Path
@@ -61,20 +62,26 @@ def grid(x, y, widths, rows, *, header=True, index=False, marked=(), row_height=
 
 
 def dataframe_anatomy():
-    body = text(40, 52, 'Из двух списков получается таблица', 32, weight='600')
+    body = text(40, 52, 'Как из словаря получается DataFrame', 32, weight='600')
     body += text(40, 113, 'Словарь Python', 24, BLUE, '600')
-    body += code_text(40, 165, 'product_name')
-    body += code_text(40, 205, '["кабель", "чайник", "кабель"]', 21)
-    body += code_text(40, 270, 'units')
-    body += code_text(40, 310, '[2, 1, 3]', 21)
-    body += arrow(439, 225, 513, 225)
-    body += text(585, 113, 'Индекс', 23, GOLD, '600', 'middle')
-    body += text(855, 113, 'Столбцы данных', 24, BLUE, '600', 'middle')
-    body += grid(535, 137, (100, 255, 175), [MINI_HEADER, *MINI_ROWS], index=True)
-    body += code_text(40, 396, 'mini.shape → (3, 2)', 26, GREEN)
-    body += text(535, 396, 'Три продажи, два признака у каждой.', 24)
+    body += code_text(40, 166, '{', 20)
+    for column, key in enumerate(MINI_HEADER[1:], start=1):
+        values = [row[column] for row in MINI_ROWS]
+        line = f'"{key}": {json.dumps(values, ensure_ascii=False)},'
+        body += code_text(88, 166 + 42 * column, line, 20)
+    body += code_text(40, 292, '}', 20)
+    body += text(40, 371, 'Ключ задаёт имя столбца, список содержит его значения.', 22)
+    body += arrow(666, 235, 712, 235)
+    body += text(771, 113, 'Индекс', 23, GOLD, '600', 'middle')
+    body += text(950, 113, 'Столбцы данных', 24, BLUE, '600', 'middle')
+    body += grid(730, 137, (82, 182, 92), [MINI_HEADER, *MINI_ROWS], index=True)
+    body += code_text(730, 371, 'index=[10, 20, 30]', 21, GOLD)
+    body += code_text(40, 435, 'mini.shape → (3, 2)', 26, GREEN)
+    body += text(390, 435, 'Три строки, два столбца данных.', 24)
     save('dataframe-anatomy.svg', 'Словарь списков и таблица DataFrame',
-         'Названия product_name и units становятся столбцами. Строки с метками 10, 20 и 30 содержат кабель и 2 штуки, чайник и 1 штуку, кабель и 3 штуки. Форма таблицы (3, 2).', body, 430)
+         'В фигурных скобках записан словарь. Ключу "product_name" соответствует список ["кабель", "чайник", "кабель"], '
+         'а ключу "units" — список [2, 1, 3]. Ключи становятся названиями столбцов. '
+         'Метки строк 10, 20 и 30 задаёт параметр index. Форма таблицы (3, 2).', body, 470)
 
 
 def series_or_frame():
@@ -160,24 +167,31 @@ def grouped_units():
 
 
 def numpy_axes():
-    body = text(40, 52, 'Какие числа складывает sum?', 32, weight='600')
-    body += code_text(40, 109, 'matrix.shape → (2, 3)', 25)
-    body += code_text(658, 158, 'matrix.sum(axis=1)', 25, GREEN)
-    body += text(658, 197, 'По одному итогу на строку', 23)
-    body += grid(95, 160, (110, 110, 110), [(1, 2, 3), (4, 5, 6)], header=False, row_height=68)
-    for i, value in enumerate((6, 15)):
-        center = 194 + 68 * i
-        body += arrow(438, center, 515, center, GREEN)
-        body += text(554, center + 8, value, 28, GREEN, '600', 'middle')
-    for i, value in enumerate((5, 7, 9)):
-        center = 150 + 110 * i
-        body += arrow(center, 308, center, 349)
-        body += text(center, 391, value, 28, BLUE, '600', 'middle')
-    body += code_text(658, 335, 'matrix.sum(axis=0)', 25, BLUE)
-    body += text(658, 374, 'По одному итогу на столбец', 23)
-    body += text(40, 458, 'Первая строка даёт 1 + 2 + 3 = 6. Первый столбец даёт 1 + 4 = 5.', 24)
-    save('numpy-axes.svg', 'Суммы по двум осям массива',
-         'Верхний ряд состоит из 1, 2, 3, нижний из 4, 5, 6. Суммирование вдоль оси 1 даёт 6 и 15, вдоль оси 0 даёт 5, 7 и 9.', body, 494)
+    body = text(40, 52, 'Сколько магазин потратил на рекламу?', 32, weight='600')
+    body += code_text(40, 103, 'a.shape → (2, 3)', 25)
+    body += text(345, 103, 'Два месяца, три канала. Все суммы в рублях.', 24)
+    spending = [(8000, 0, 3000), (18000, 0, 4000)]
+    rows = [('Месяц', 'Поиск', 'Прямой', 'Соцсети')]
+    for month, amounts in zip(('Январь', 'Февраль'), spending):
+        rows.append((month, *(f'{amount:,}'.replace(',', ' ') for amount in amounts)))
+    body += grid(40, 150, (150, 150, 150, 150), rows, index=True, row_height=62)
+    body += code_text(789, 158, 'a.sum(axis=1)', 26, GREEN)
+    body += text(789, 192, 'За каждый месяц', 24, GREEN, '600')
+    for i, amounts in enumerate(spending):
+        center = 243 + i * 62
+        body += arrow(652, center, 760, center, GREEN)
+        body += text(789, center + 8, f'{sum(amounts):,}'.replace(',', ' '), 28, GREEN, '600')
+    for i, amounts in enumerate(zip(*spending)):
+        center = 265 + i * 150
+        body += arrow(center, 347, center, 390)
+        body += text(center, 432, f'{sum(amounts):,}'.replace(',', ' '), 28, BLUE, '600', 'middle')
+    body += code_text(789, 397, 'a.sum(axis=0)', 26, BLUE)
+    body += text(789, 432, 'За два месяца по каналу', 23, BLUE, '600')
+    save('numpy-axes.svg', 'Расходы на рекламу по месяцу и по каналу',
+         'У массива две строки и три столбца. В январе расходы на поиск, прямой канал и соцсети составили '
+         '8000, 0 и 3000 рублей. В феврале — 18000, 0 и 4000 рублей. '
+         'Сумма по оси 1 даёт месячные итоги 11000 и 22000 рублей. '
+         'Сумма по оси 0 даёт по каналам 26000, 0 и 7000 рублей.', body, 480)
 
 
 def one_to_one_merge():
