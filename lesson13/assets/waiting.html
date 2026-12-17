@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Когда ответят три кассы? · Лекция 13</title>
+  <style>
+    * { box-sizing: border-box }
+    body { background: #eef2f3; color: #1d3045; margin: 0; font: 18px/1.4 system-ui, sans-serif }
+    main { max-width: 1100px; padding: 18px 24px 32px; margin: auto }
+    .chart { position: relative; --position: 23.636% }
+    img { display: block; width: 100%; height: auto }
+    .chart::after {
+      content: ""; position: absolute; top: 19.1%; bottom: 13.1%;
+      left: var(--position); right: 5.45%; background: #fcfbf759;
+      border-left: 3px solid #172638; pointer-events: none;
+    }
+    .controls { display: flex; align-items: center; gap: 12px; margin: 18px 0 10px; flex-wrap: wrap }
+    button {
+      font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: #245e7c;
+      border: 1px solid #a9bbc5; border-radius: 9px; padding: 8px 16px;
+    }
+    button:hover { border-color: #245e7c }
+    #play { background: #245e7c; color: #fff; min-width: 8em }
+    input { min-width: 125px; flex: 1; height: 36px; accent-color: #146655; cursor: pointer }
+    output { min-width: 5em; text-align: right; font-size: 1.25em; font-weight: 700; font-variant-numeric: tabular-nums }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 12px }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #c8d3d9; text-align: center }
+    th:first-child { text-align: left; width: 29% }
+    thead th { font-weight: 500; color: #52657a }
+    td { font-variant-numeric: tabular-nums }
+    p { color: #4e6273; margin: 15px 0 0; font-size: .9em }
+    @media (max-width: 720px) {
+      body { font-size: 15px }
+      main { padding: 12px 8px }
+      .controls { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 6px }
+      input { grid-column: 1/3; margin: 0 }
+      output { min-width: 4em }
+      button { padding: 8px 4px }
+      #play { min-width: 7em }
+      table { font-size: 14px }
+      th, td { padding: 8px 1px }
+      th:first-child { width: 27% }
+      th:nth-child(2) { width: 29% }
+      th:nth-child(3) { width: 19% }
+      .chart::after { border-width: 2px }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="chart">
+    <img src="waiting.svg" width="1100" height="540"
+         alt="При последовательных запросах приходится ждать 600 мс. При совместном старте ожидания перекрываются и заканчиваются за 300 мс.">
+  </div>
+  <div class="controls">
+    <button id="play" type="button">Пуск</button>
+    <button id="reset" type="button">Сначала</button>
+    <button id="example" type="button">К 150 мс</button>
+    <input type="range" min="0" max="600" step="1" value="0" aria-label="Время с начала опыта, миллисекунды">
+    <output>0 мс</output>
+  </div>
+  <table aria-label="Состояние запросов">
+    <thead><tr><th>Запросы</th><th>Ещё не отправили</th><th>Ждём</th><th>Ответили</th></tr></thead>
+    <tbody>
+      <tr id="serial"><th scope="row">По очереди</th><td></td><td></td><td></td></tr>
+      <tr id="together"><th scope="row">Потоки и asyncio</th><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p>Одна секунда анимации соответствует 50 мс ожидания. Двигайте ползунок или остановите время на 150 мс. Какая касса уже успела ответить?</p>
+</main>
+<script>
+  const chart = document.querySelector(".chart");
+  const slider = document.querySelector("input");
+  const output = document.querySelector("output");
+  const play = document.querySelector("#play");
+  const registers = [["А", 300], ["Б", 100], ["В", 200]];
+  let frame = null;
+
+  function showRow(id, ms, sequential) {
+    const groups = [[], [], []];
+    let start = 0;
+    for (const [name, duration] of registers) {
+      const end = start + duration;
+      const state = ms < start ? 0 : ms < end ? 1 : 2;
+      groups[state].push(name);
+      if (sequential) start = end;
+    }
+    document.querySelectorAll("#" + id + " td").forEach((cell, i) => {
+      cell.textContent = groups[i].join(", ") || "—";
+    });
+  }
+
+  function show(ms) {
+    slider.value = ms;
+    output.value = ms + " мс";
+    // Координаты начала и конца шкалы в waiting.svg.
+    chart.style.setProperty("--position", (260 + ms * 1.3) / 1100 * 100 + "%");
+    showRow("serial", ms, true);
+    showRow("together", ms, false);
+  }
+
+  function pauseAt(ms) {
+    cancelAnimationFrame(frame);
+    frame = null;
+    show(ms);
+    play.textContent = ms === 600 ? "Повторить" : ms === 0 ? "Пуск" : "Продолжить";
+  }
+
+  play.addEventListener("click", () => {
+    if (frame !== null) {
+      pauseAt(slider.valueAsNumber);
+      return;
+    }
+    if (slider.valueAsNumber === 600) show(0);
+    const start = performance.now() - slider.valueAsNumber * 20;
+    play.textContent = "Пауза";
+    function step(now) {
+      const ms = Math.max(0, Math.floor((now - start) / 20));
+      if (ms >= 600) {
+        pauseAt(600);
+        return;
+      }
+      if (ms !== slider.valueAsNumber) show(ms);
+      frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  });
+  document.querySelector("#reset").addEventListener("click", () => pauseAt(0));
+  document.querySelector("#example").addEventListener("click", () => pauseAt(150));
+  slider.addEventListener("input", () => pauseAt(slider.valueAsNumber));
+  show(0);
+</script>
+</body>
+</html>

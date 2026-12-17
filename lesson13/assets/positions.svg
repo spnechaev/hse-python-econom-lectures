@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="408" viewBox="0 0 1100 408" role="img" aria-labelledby="title desc">
+<title id="title">Одна лента, два итератора</title>
+<desc id="desc">Следующий чек у бухгалтера на 1 200 рублей, у управляющего — на 2 400.</desc>
+<rect x="0" y="0" width="1100" height="408" rx="16" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="38" y="50" font-size="32" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Одна лента, два итератора</text>
+<text x="40" y="120" font-size="26" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Бухгалтер</text>
+<text x="40" y="155" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Дважды вызвал next</text>
+<rect x="295" y="85" width="238" height="96" rx="10" fill="#eef0f2" stroke="#c7d2da" stroke-width="2"/>
+<text x="414" y="125" font-size="28" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">800 ₽</text>
+<text x="414" y="158" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">уже прочитан</text>
+<rect x="553" y="85" width="238" height="96" rx="10" fill="#eef0f2" stroke="#c7d2da" stroke-width="2"/>
+<text x="672" y="125" font-size="28" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">2 400 ₽</text>
+<text x="672" y="158" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">уже прочитан</text>
+<rect x="811" y="85" width="238" height="96" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="930" y="125" font-size="28" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">1 200 ₽</text>
+<text x="930" y="158" font-size="20" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">следующий чек</text>
+<text x="40" y="242" font-size="26" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Управляющий</text>
+<text x="40" y="277" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Один раз вызвал next</text>
+<rect x="295" y="207" width="238" height="96" rx="10" fill="#eef0f2" stroke="#c7d2da" stroke-width="2"/>
+<text x="414" y="247" font-size="28" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">800 ₽</text>
+<text x="414" y="280" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">уже прочитан</text>
+<rect x="553" y="207" width="238" height="96" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="672" y="247" font-size="28" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">2 400 ₽</text>
+<text x="672" y="280" font-size="20" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">следующий чек</text>
+<rect x="811" y="207" width="238" height="96" rx="10" fill="#ffffff" stroke="#c7d2da" stroke-width="2"/>
+<text x="930" y="247" font-size="28" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">1 200 ₽</text>
+<text x="930" y="280" font-size="20" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">ещё впереди</text>
+<path d="M40 333 L1058 333" stroke="#c7d2da" stroke-width="1.5" fill="none"/>
+<text x="40" y="376" font-size="24" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Бухгалтеру осталось прочитать один чек, управляющему — два.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="435" viewBox="0 0 1100 435" role="img" aria-labelledby="title desc">
+<title id="title">Три чека, четыре вызова __next__</title>
+<desc id="desc">Цикл один раз вызывает iter. На позициях 0, 1 и 2 он получает суммы, на позиции 3 возникает StopIteration.</desc>
+<rect x="0" y="0" width="1100" height="435" rx="16" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="38" y="50" font-size="32" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Три чека, четыре вызова __next__</text>
+<rect x="40" y="78" width="1020" height="64" rx="10" fill="#e5eff6" stroke="none" stroke-width="2"/>
+<text x="62" y="118" font-size="23" fill="#245e7c" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">for amount in reader:</text>
+<path d="M372 110 L426 110" stroke="#245e7c" stroke-width="2.6" fill="none"/><polygon points="426,110 414.5,116.0 414.5,104.0" fill="#245e7c"/>
+<text x="452" y="118" font-size="23" fill="#245e7c" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">iter(reader)</text>
+<path d="M645 110 L699 110" stroke="#245e7c" stroke-width="2.6" fill="none"/><polygon points="699,110 687.5,116.0 687.5,104.0" fill="#245e7c"/>
+<text x="726" y="118" font-size="23" fill="#245e7c" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Получили тот же reader</text>
+<text x="154" y="193" font-size="22" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Позиция 0</text>
+<rect x="40" y="212" width="228" height="123" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="154" y="251" font-size="21" fill="#146655" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="middle" xml:space="preserve">next(reader)</text>
+<text x="154" y="304" font-size="26" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">800 ₽</text>
+<text x="418" y="193" font-size="22" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Позиция 1</text>
+<rect x="304" y="212" width="228" height="123" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="418" y="251" font-size="21" fill="#146655" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="middle" xml:space="preserve">next(reader)</text>
+<text x="418" y="304" font-size="26" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">2 400 ₽</text>
+<path d="M273 274 L299 274" stroke="#53657a" stroke-width="2.6" fill="none"/><polygon points="299,274 287.5,280.0 287.5,268.0" fill="#53657a"/>
+<text x="682" y="193" font-size="22" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Позиция 2</text>
+<rect x="568" y="212" width="228" height="123" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="682" y="251" font-size="21" fill="#146655" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="middle" xml:space="preserve">next(reader)</text>
+<text x="682" y="304" font-size="26" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">1 200 ₽</text>
+<path d="M537 274 L563 274" stroke="#53657a" stroke-width="2.6" fill="none"/><polygon points="563,274 551.5,280.0 551.5,268.0" fill="#53657a"/>
+<text x="946" y="193" font-size="22" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Позиция 3</text>
+<rect x="832" y="212" width="228" height="123" rx="10" fill="#f9e9dd" stroke="#a34932" stroke-width="2"/>
+<text x="946" y="251" font-size="21" fill="#a34932" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="middle" xml:space="preserve">next(reader)</text>
+<text x="946" y="304" font-size="26" fill="#a34932" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">StopIteration</text>
+<path d="M801 274 L827 274" stroke="#53657a" stroke-width="2.6" fill="none"/><polygon points="827,274 815.5,280.0 815.5,268.0" fill="#53657a"/>
+<path d="M40 359 L796 359" stroke="#146655" stroke-width="3" fill="none"/>
+<path d="M832 359 L1060 359" stroke="#a34932" stroke-width="3" fill="none"/>
+<text x="418" y="399" font-size="24" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Три раза заходим в тело цикла</text>
+<text x="946" y="399" font-size="23" fill="#a34932" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Выход из цикла</text>
+</svg>

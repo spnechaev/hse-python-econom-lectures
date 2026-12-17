@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="446" viewBox="0 0 1100 446" role="img" aria-labelledby="title desc">
+<title id="title">Как устроена память у потоков и процессов</title>
+<desc id="desc">Потоки одного процесса могут читать общий словарь. У каждого рабочего процесса своя память. Вычисленные суммы он передаёт в основной процесс.</desc>
+<rect x="0" y="0" width="1100" height="446" rx="16" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="38" y="50" font-size="32" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Как устроена память у потоков и процессов</text>
+<path d="M550 80 L550 414" stroke="#c7d2da" stroke-width="1.5" fill="none"/>
+<text x="273" y="113" font-size="27" fill="#245e7c" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Два потока</text>
+<text x="828" y="113" font-size="27" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Два рабочих процесса</text>
+<rect x="40" y="141" width="468" height="222" rx="10" fill="#e5eff6" stroke="#245e7c" stroke-width="2"/>
+<text x="274" y="177" font-size="21" fill="#245e7c" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Один процесс</text>
+<rect x="101" y="280" width="346" height="59" rx="10" fill="#ffffff" stroke="#245e7c" stroke-width="2"/>
+<text x="274" y="317" font-size="22" fill="#245e7c" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Общий словарь registers</text>
+<rect x="75" y="196" width="184" height="51" rx="10" fill="#ffffff" stroke="#c7d2da" stroke-width="2"/>
+<text x="167" y="229" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Поток 1</text>
+<path d="M167 247 L167 277" stroke="#245e7c" stroke-width="2.6" fill="none"/><polygon points="167,277 161.0,265.5 173.0,265.5" fill="#245e7c"/>
+<rect x="596" y="141" width="218" height="222" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="705" y="177" font-size="21" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Процесс 1</text>
+<text x="705" y="218" font-size="21" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Интерпретатор</text>
+<text x="705" y="249" font-size="21" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Своя память</text>
+<path d="M705 265 L705 295" stroke="#146655" stroke-width="2.6" fill="none"/><polygon points="705,295 699.0,283.5 711.0,283.5" fill="#146655"/>
+<text x="705" y="329" font-size="23" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Сумма</text>
+<rect x="289" y="196" width="184" height="51" rx="10" fill="#ffffff" stroke="#c7d2da" stroke-width="2"/>
+<text x="381" y="229" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Поток 2</text>
+<path d="M381 247 L381 277" stroke="#245e7c" stroke-width="2.6" fill="none"/><polygon points="381,277 375.0,265.5 387.0,265.5" fill="#245e7c"/>
+<rect x="840" y="141" width="218" height="222" rx="10" fill="#e0f1e9" stroke="#146655" stroke-width="2"/>
+<text x="949" y="177" font-size="21" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Процесс 2</text>
+<text x="949" y="218" font-size="21" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Интерпретатор</text>
+<text x="949" y="249" font-size="21" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Своя память</text>
+<path d="M949 265 L949 295" stroke="#146655" stroke-width="2.6" fill="none"/><polygon points="949,295 943.0,283.5 955.0,283.5" fill="#146655"/>
+<text x="949" y="329" font-size="23" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Сумма</text>
+<text x="274" y="409" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Оба потока читают один словарь.</text>
+<text x="828" y="409" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">Суммы получит основной процесс.</text>
+</svg>

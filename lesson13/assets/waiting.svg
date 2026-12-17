@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+<title id="title">Три кассы. Когда придёт последний ответ?</title>
+<desc id="desc">Последовательные запросы к А, Б, В завершаются через 300, 400 и 600 миллисекунд. При одновременном старте ответы приходят через 300, 100 и 200 миллисекунд.</desc>
+<rect x="0" y="0" width="1100" height="540" rx="16" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="38" y="50" font-size="32" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Три кассы. Когда придёт последний ответ?</text>
+<path d="M260 103 L260 469" stroke="#dce3e6" stroke-width="1.5" fill="none"/>
+<text x="260" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">0</text>
+<path d="M390 103 L390 469" stroke="#dce3e6" stroke-width="1.5" fill="none"/>
+<text x="390" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">100</text>
+<path d="M520 103 L520 469" stroke="#dce3e6" stroke-width="1.5" fill="none"/>
+<text x="520" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">200</text>
+<path d="M650 103 L650 469" stroke="#adbfc8" stroke-width="2" fill="none"/>
+<text x="650" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">300</text>
+<path d="M780 103 L780 469" stroke="#dce3e6" stroke-width="1.5" fill="none"/>
+<text x="780" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">400</text>
+<path d="M910 103 L910 469" stroke="#dce3e6" stroke-width="1.5" fill="none"/>
+<text x="910" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">500</text>
+<path d="M1040 103 L1040 469" stroke="#dce3e6" stroke-width="1.5" fill="none"/>
+<text x="1040" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" xml:space="preserve">600</text>
+<text x="40" y="90" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Время, мс</text>
+<text x="40" y="133" font-size="24" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">По очереди</text>
+<text x="40" y="164" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">один поток</text>
+<text x="40" y="237" font-size="24" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Пул потоков</text>
+<text x="40" y="269" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">три потока</text>
+<text x="40" y="387" font-size="24" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Три задачи</text>
+<text x="40" y="419" font-size="20" fill="#53657a" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">один поток asyncio</text>
+<path d="M40 186 L1060 186" stroke="#c7d2da" stroke-width="1.5" fill="none"/>
+<path d="M40 332 L1060 332" stroke="#c7d2da" stroke-width="1.5" fill="none"/>
+<rect x="261" y="114" width="388.0" height="50" rx="5" fill="#245e7c" stroke="none" stroke-width="2"/>
+<text x="455.0" y="146.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">А  ·  300</text>
+<rect x="261" y="201" width="388.0" height="34" rx="5" fill="#245e7c" stroke="none" stroke-width="2"/>
+<text x="455.0" y="225.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">А  ·  300</text>
+<rect x="261" y="349" width="388.0" height="34" rx="5" fill="#245e7c" stroke="none" stroke-width="2"/>
+<text x="455.0" y="373.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">А  ·  300</text>
+<rect x="651.0" y="114" width="128.0" height="50" rx="5" fill="#a34932" stroke="none" stroke-width="2"/>
+<text x="715.0" y="146.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Б  ·  100</text>
+<rect x="261" y="242" width="128.0" height="34" rx="5" fill="#a34932" stroke="none" stroke-width="2"/>
+<text x="325.0" y="266.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Б  ·  100</text>
+<rect x="261" y="390" width="128.0" height="34" rx="5" fill="#a34932" stroke="none" stroke-width="2"/>
+<text x="325.0" y="414.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">Б  ·  100</text>
+<rect x="781.0" y="114" width="258.0" height="50" rx="5" fill="#146655" stroke="none" stroke-width="2"/>
+<text x="910.0" y="146.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">В  ·  200</text>
+<rect x="261" y="283" width="258.0" height="34" rx="5" fill="#146655" stroke="none" stroke-width="2"/>
+<text x="390.0" y="307.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">В  ·  200</text>
+<rect x="261" y="431" width="258.0" height="34" rx="5" fill="#146655" stroke="none" stroke-width="2"/>
+<text x="390.0" y="455.0" font-size="20" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" xml:space="preserve">В  ·  200</text>
+<text x="40" y="510" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Полоса показывает время ожидания ответа. Отправку запроса считаем мгновенной.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="449" viewBox="0 0 1100 449" role="img" aria-labelledby="title desc">
+<title id="title">Что запомнил генератор</title>
+<desc id="desc">При первом вызове next генератор выдаёт 800. При втором печатает прежнее значение amount и читает следующую строку.</desc>
+<rect x="0" y="0" width="1100" height="449" rx="16" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="38" y="50" font-size="32" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Что запомнил генератор</text>
+<rect x="36" y="83" width="564" height="257" rx="10" fill="#ffffff" stroke="#c7d2da" stroke-width="2"/>
+<text x="55" y="126" font-size="22" fill="#1d3045" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">for line in lines:</text>
+<text x="55" y="172" font-size="22" fill="#1d3045" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">    amount = int(line)</text>
+<text x="55" y="218" font-size="22" fill="#1d3045" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">    print(&quot;Отдаю&quot;, amount)</text>
+<rect x="46" y="235" width="544" height="40" rx="5" fill="#e5eff6" stroke="none" stroke-width="2"/>
+<text x="55" y="264" font-size="22" fill="#245e7c" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">    yield amount</text>
+<rect x="46" y="281" width="544" height="40" rx="5" fill="#e0f1e9" stroke="none" stroke-width="2"/>
+<text x="55" y="310" font-size="22" fill="#146655" font-family="Menlo, Consolas, monospace" font-weight="400" text-anchor="start" xml:space="preserve">    print(&quot;Продолжаю после&quot;, amount)</text>
+<path d="M590 254 L662 180" stroke="#245e7c" stroke-width="2.6" fill="none"/><polygon points="662,180 658.3,192.5 649.7,184.1" fill="#245e7c"/>
+<path d="M662 300 L590 300" stroke="#146655" stroke-width="2.6" fill="none"/><polygon points="590,300 601.5,294.0 601.5,306.0" fill="#146655"/>
+<text x="682" y="114" font-size="26" fill="#245e7c" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Первый next</text>
+<text x="682" y="150" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Получили 800.</text>
+<text x="682" y="183" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Генератор остановился на yield.</text>
+<text x="682" y="254" font-size="26" fill="#146655" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" xml:space="preserve">Второй next</text>
+<text x="682" y="290" font-size="21" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Печатаем «Продолжаю после 800».</text>
+<text x="682" y="322" font-size="22" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Читаем следующую строку.</text>
+<path d="M40 373 L1060 373" stroke="#c7d2da" stroke-width="1.5" fill="none"/>
+<text x="40" y="416" font-size="24" fill="#1d3045" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" xml:space="preserve">Когда генератор продолжает работу, в переменной amount по-прежнему 800.</text>
+</svg>
